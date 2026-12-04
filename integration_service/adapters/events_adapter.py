@@ -1,7 +1,7 @@
 """Module for events adapter."""
 
 import copy
-import datetime
+import datetime as dt
 import json
 import logging
 import os
@@ -102,20 +102,20 @@ class EventsAdapter:
                 )
         return event
 
-    def get_local_datetime_now(self, event: dict) -> datetime.datetime:
+    def get_local_datetime_now(self, event: dict) -> dt.datetime:
         """Return local datetime object, time zone adjusted from event info."""
         time_zone = event["timezone"]
         if time_zone:
-            local_time_obj = datetime.datetime.now(ZoneInfo(time_zone))
+            local_time_obj = dt.datetime.now(ZoneInfo(time_zone))
         else:
-            local_time_obj = datetime.datetime.now(datetime.UTC)
+            local_time_obj = dt.datetime.now(dt.UTC)
         return local_time_obj
 
     def get_local_time(self, event: dict, time_format: str) -> str:
         """Return local time string, time zone adjusted from event info."""
         local_time = ""
         time_zone = event["timezone"]
-        time_now = datetime.datetime.now(ZoneInfo(time_zone)) if time_zone else datetime.datetime.now(datetime.UTC)
+        time_now = dt.datetime.now(ZoneInfo(time_zone)) if time_zone else dt.datetime.now(dt.UTC)
 
         if time_format == "HH:MM":
             local_time = f"{time_now.strftime('%H')}:{time_now.strftime('%M')}"
@@ -244,7 +244,7 @@ class EventsAdapter:
             Datetime string in format '20260110 08:46:49'
 
         """
-        dt = datetime.datetime.strptime(datetime_str, "%Y%m%d %H:%M:%S").replace(tzinfo=datetime.UTC)
-        dt = dt + datetime.timedelta(hours=hours)
-        return dt.strftime("%Y%m%d %H:%M:%S")
+        parsed = dt.datetime.strptime(datetime_str, "%Y%m%d %H:%M:%S").replace(tzinfo=dt.UTC)
+        parsed = parsed + dt.timedelta(hours=hours)
+        return parsed.strftime("%Y%m%d %H:%M:%S")
 

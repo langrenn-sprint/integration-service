@@ -1,6 +1,6 @@
 """Module adapter for photos on file storage."""
 
-import datetime
+import datetime as dt
 import logging
 import re
 import subprocess
@@ -526,7 +526,7 @@ class PhotosFileAdapter:
         if not program_date_time:
             return "unknown"
         try:
-            timestamp = datetime.datetime.fromisoformat(program_date_time)
+            timestamp = dt.datetime.fromisoformat(program_date_time)
         except ValueError:
             return "unknown"
         return timestamp.strftime("%Y%m%dT%H%M%S")
