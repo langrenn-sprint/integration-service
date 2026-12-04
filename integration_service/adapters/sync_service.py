@@ -1,6 +1,6 @@
 """Module for sync service."""
 
-import datetime
+import datetime as dt
 import json
 import logging
 import shutil
@@ -499,7 +499,7 @@ async def format_time(token: str, event: dict, timez: str) -> str:
     date_pattern_list = date_patterns.split(";")
     for pattern in date_pattern_list:
         try:
-            t1 = datetime.datetime.strptime(timez, pattern).replace(tzinfo=datetime.UTC)
+            t1 = dt.datetime.strptime(timez, pattern).replace(tzinfo=dt.UTC)
         except ValueError:
             logging.debug(f"Got error parsing time {ValueError}")
     if t1:
@@ -550,18 +550,18 @@ def get_image_description(file_path: str) -> dict:
 
 async def get_seconds_diff(token: str, event: dict, time1: str, time2: str) -> int:
     """Compare time1 and time2, return time diff in min."""
-    t1 = datetime.datetime.strptime("1", "%S").replace(tzinfo=datetime.UTC)  # Initialize time to zero
-    t2 = datetime.datetime.strptime("1", "%S").replace(tzinfo=datetime.UTC)
+    t1 = dt.datetime.strptime("1", "%S").replace(tzinfo=dt.UTC)  # Initialize time to zero
+    t2 = dt.datetime.strptime("1", "%S").replace(tzinfo=dt.UTC)
 
     date_patterns = await ConfigAdapter().get_config(token, event["id"], "DATE_PATTERNS")
     date_pattern_list = date_patterns.split(";")
     for pattern in date_pattern_list:
         try:
-            t1 = datetime.datetime.strptime(time1, pattern).replace(tzinfo=datetime.UTC)
+            t1 = dt.datetime.strptime(time1, pattern).replace(tzinfo=dt.UTC)
         except ValueError:
             logging.debug(f"Got error parsing time {ValueError}")
         try:
-            t2 = datetime.datetime.strptime(time2, pattern).replace(tzinfo=datetime.UTC)
+            t2 = dt.datetime.strptime(time2, pattern).replace(tzinfo=dt.UTC)
         except ValueError:
             logging.debug(f"Got error parsing time {ValueError}")
 
